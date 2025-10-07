@@ -1,3 +1,5 @@
+
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -16,11 +18,21 @@ public class MyServletTwo extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
+
+        // Récupérer le paramètre "nom" passé dans l’URL
+        String nom = request.getParameter("nom");
+
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
-        out.println("<html><body>");
-        out.println("<h2>Bienvenue sur Ma deuxième Servlet !!!</h2>");
+
+        out.println("<html><body style='font-family:Arial;text-align:center;'>");
+        out.println("<h2>Bienvenue sur ma deuxième Servlet 🎉</h2>");
+        if (nom != null && !nom.isEmpty()) {
+            out.println("<p>Bonjour <b>" + nom + "</b> ! Ravi de te voir ici 😊</p>");
+        } else {
+            out.println("<p>Bonjour invité 👋 ! Ajoute ?nom=TonNom dans l’URL pour personnaliser l’accueil.</p>");
+        }
         out.println("</body></html>");
     }
 }
